@@ -8,7 +8,7 @@
 Name:           libxslt
 Summary:        Library providing the Gnome XSLT engine
 Version:        1.1.32
-Release:        3%{?dist}
+Release:        4%{?dist}
 
 License:        MIT
 URL:            http://xmlsoft.org/XSLT
@@ -25,6 +25,8 @@ BuildRequires:  pkgconfig(libxml-2.0) >= 2.6.27
 # Fedora specific patches
 Patch0:         multilib.patch
 Patch1:         libxslt-1.1.26-utf8-docs.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1765632
+Patch2:         multilib2.patch
 
 %description
 This C library allows to transform XML files into other XML files
@@ -129,6 +131,9 @@ rm -vrf %{buildroot}%{_docdir}
 %endif # with python2
 
 %changelog
+* Thu Jan 09 2020 David King <dking@redhat.com> - 1.1.32-4
+- Fix multilib issues with devel subpackage (#1765632)
+
 * Mon Jun 25 2018 Charalampos Stratakis <cstratak@redhat.com> - 1.1.32-3
 - Conditionalize the python2 subpackage
 
