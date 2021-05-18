@@ -8,7 +8,7 @@
 Name:           libxslt
 Summary:        Library providing the Gnome XSLT engine
 Version:        1.1.32
-Release:        5%{?dist}
+Release:        6%{?dist}
 
 License:        MIT
 URL:            http://xmlsoft.org/XSLT
@@ -31,6 +31,8 @@ Patch2:         multilib2.patch
 Patch3:         libxslt-1.1.32-CVE-2019-18197.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1715732
 Patch4:         libxslt-1.1.32-CVE-2019-11068.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1860467
+Patch5:         libxslt-1.1.32-unexpected-rvt-flag.patch
 
 %description
 This C library allows to transform XML files into other XML files
@@ -135,6 +137,9 @@ rm -vrf %{buildroot}%{_docdir}
 %endif # with python2
 
 %changelog
+* Mon Aug 24 2020 David King <dking@redhat.com> - 1.1.32-6
+- Fix unexpected RVT flag error (#1860467)
+
 * Thu Jan 09 2020 David King <dking@redhat.com> - 1.1.32-5
 - Fix CVE-2019-18197 (#1775517)
 - Fix CVE-2019-11068 (#1715732)
