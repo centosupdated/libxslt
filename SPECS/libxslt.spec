@@ -1,7 +1,7 @@
 Name:           libxslt
 Summary:        Library providing the Gnome XSLT engine
 Version:        1.1.34
-Release:        7%{?dist}
+Release:        9%{?dist}
 
 License:        MIT
 URL:            http://xmlsoft.org/XSLT
@@ -20,6 +20,10 @@ Patch1:         libxslt-1.1.26-utf8-docs.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1467435
 Patch2:         multilib2.patch
 Patch3:         f165525fe744e6fe3b377b480d6cc5f9c546d360.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2047326
+Patch4:         libxslt-1.1.34-tutorial2-dtd.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2047653
+Patch5:         libxslt-1.1.34-test-fuzz-build.patch
 
 %description
 This C library allows to transform XML files into other XML files
@@ -126,6 +130,13 @@ rm -vrf %{buildroot}%{_docdir}
 %endif
 
 %changelog
+* Fri Jan 28 2022 David King <amigadave@amigadave.com> - 1.1.34-9
+- Fix validity of tutorial XML (#2047326)
+- Fix build of tests/fuzz (#2047653)
+
+* Thu Jan 27 2022 David King <amigadave@amigadave.com> - 1.1.34-8
+- Fix DTD in tutorial XML (#2047326)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.1.34-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
